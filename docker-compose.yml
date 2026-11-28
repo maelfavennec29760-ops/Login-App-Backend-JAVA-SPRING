@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: login-postgres
+    environment:
+      POSTGRES_DB: logindb
+      POSTGRES_USER: loginuser
+      POSTGRES_PASSWORD: loginpass
+    ports:
+      - "5440:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

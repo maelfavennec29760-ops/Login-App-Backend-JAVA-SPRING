@@ -1,0 +1,13 @@
+# Front-end (React / Node)
+node_modules/
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Divers
+.DS_Store
+Thumbs.db
+.env

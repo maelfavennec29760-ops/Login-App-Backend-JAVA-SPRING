@@ -1,0 +1,140 @@
+@use "sass:color";
+// ===== Variables =====
+$primary: #2563eb;
+$text: #1f2937;
+$background: #f1f3f6;
+$border: #d1d5db;
+$white: #fff;
+
+$success-bg: #dcfce7;
+$success-text: #166534;
+$error-bg: #fee2e2;
+$error-text: #991b1b;
+
+$radius: 8px;
+$radius-card: 12px;
+
+// ===== Mixins =====
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin reset-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+// ===== Base =====
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: $background;
+  color: $text;
+}
+
+// ===== Page =====
+.page {
+  @include flex-center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+// ===== Carte du formulaire =====
+.card {
+  width: 100%;
+  max-width: 380px;
+  background: $white;
+  padding: 32px;
+  border-radius: $radius-card;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+
+  h1 {
+    margin: 0 0 24px;
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  input {
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border: 1px solid $border;
+    border-radius: $radius;
+    font-size: 1rem;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba($primary, 0.15);
+    }
+  }
+
+  button[type="submit"] {
+    padding: 12px;
+    border: none;
+    border-radius: $radius;
+    background: $primary;
+    color: $white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover:not(:disabled) {
+      background: darken($primary, 8%);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+  }
+}
+
+// ===== Messages de succès / erreur =====
+.message {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-radius: $radius;
+  font-size: 0.9rem;
+  text-align: center;
+
+  &.success {
+    background: $success-bg;
+    color: $success-text;
+  }
+
+  &.error {
+    background: $error-bg;
+    color: $error-text;
+  }
+}
+
+// ===== Lien de bascule connexion / inscription =====
+.switch {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.link {
+  @include reset-button;
+  color: $primary;
+  font-weight: 600;
+  text-decoration: underline;
+}

@@ -7,4 +7,9 @@ public record LoginRequest(@NotBlank(message = "L'email est obligatoire")
                            @NotBlank(message = "Le mot de passe est obligatoire")
                            String password)
 {
+    public LoginRequest {
+        if(email != null) {
+            email = email.trim().toLowerCase();
+        }
+    }
 }

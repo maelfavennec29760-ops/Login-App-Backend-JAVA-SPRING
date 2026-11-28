@@ -4,6 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+
 public record RegisterRequest(@NotBlank(message = "L'email est obligatoire")
                               @Email(message = "L'email n'est pas valide")
                               String email,
@@ -12,4 +13,9 @@ public record RegisterRequest(@NotBlank(message = "L'email est obligatoire")
                               String password
                               )
 {
+    public RegisterRequest {
+        if(email != null) {
+            email = email.trim().toLowerCase();
+        }
+    }
 }
